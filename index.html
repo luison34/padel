@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174f93">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Padel">
+<title>Padel Courts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1622);--ink:light-dark(#0d1b2a,#e8eef5);--mut:light-dark(#5b6b7d,#93a4b7);--card:light-dark(#fff,#13253a);--line:light-dark(#dbe3ec,#233a55);--court:#1d5fae;--court2:#174f93;--ball:#d6f03a;--warn:#ff6f59;--ok:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.05}
+.top{background:var(--court2);color:#fff;padding:16px max(5vw,16px) 0}
+.top .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:clamp(30px,6vw,42px)}
+.who{font-size:14px;opacity:.9;display:flex;gap:8px;align-items:center}
+.who button{min-height:36px;background:#ffffff22;color:#fff;box-shadow:none;padding:0 12px}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}
+.nav button{flex:none;background:none;color:#ffffffcc;box-shadow:none;border-radius:10px 10px 0 0;padding:0 16px}
+.nav button.on{background:var(--bg);color:var(--ink)}
+.nav .dot{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:var(--warn);color:#fff;font-size:12px;line-height:20px;margin-left:6px;padding:0 6px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(5vw,16px) 48px;display:grid;gap:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+button{border:0;padding:0 16px;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+button.go{background:var(--ball);color:#0d1b2a;box-shadow:none}
+button.blue{background:var(--court);color:#fff;box-shadow:none}
+button.danger{color:var(--warn)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+input,select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.card h2{font-size:26px;margin-bottom:10px}
+.sub,.hint{color:var(--mut);font-size:14px}
+.courts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.c{background:var(--court);border-radius:14px;padding:10px;color:#fff;box-shadow:0 8px 20px -10px #0d1b2a88}
+.c.mine{outline:3px solid var(--ball);outline-offset:2px}
+.c h3{font-size:22px;display:flex;justify-content:space-between;padding:2px 4px 8px}
+.c h3 span{color:var(--ball);font-size:15px;align-self:center}
+.f{position:relative;display:grid;grid-template-columns:1fr 1fr;border:2px solid #ffffffcc;border-radius:4px;aspect-ratio:2/1;background:linear-gradient(90deg,var(--court2),var(--court) 30%,var(--court) 70%,var(--court2))}
+.f:before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#fff;border-radius:2px}
+.f:after{content:"";position:absolute;inset:0 23%;border-left:2px solid #ffffff88;border-right:2px solid #ffffff88;pointer-events:none}
+.side{display:grid;grid-template-rows:1fr 1fr;place-items:center;padding:6px;gap:4px;position:relative;z-index:1}
+.p{background:#fff;color:#0d1b2a;border-radius:999px;padding:5px 12px;font-weight:600;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:2}
+.side.w .p{background:var(--ball)}
+.sc{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 4px 2px}
+.sc input{width:64px;text-align:center;font-weight:700;font-size:20px;background:#fff;color:#0d1b2a;border:0}
+.sc input:disabled{background:#ffffff33;color:#fff;opacity:1}
+.sc span{color:var(--ball);font-weight:700;font-size:20px}
+.bad{outline:3px solid var(--warn)!important;outline-offset:1px}
+.rep{font-size:13px;color:#fff;background:#ff6f59cc;border-radius:8px;padding:4px 8px;margin-top:8px;text-align:center}
+.rest{padding:10px 14px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mut)}
+.tabs{display:flex;gap:8px;overflow-x:auto}
+.tabs button{flex:none}
+.tabs button.on{background:var(--court);color:#fff;box-shadow:none}
+.note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--ball) 35%,var(--card));font-weight:600}
+.inout{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}
+.list li .nm{flex:1 1 140px;font-weight:600}
+.list li.off .nm{opacity:.45}
+.badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--court);color:#fff;margin-left:6px;vertical-align:2px}
+.badge.g{background:var(--line);color:var(--ink)}
+.lvl{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.lvl select{min-height:40px;width:60px;padding:0 6px}
+.chk{width:24px;height:24px;accent-color:var(--court)}
+label.row{display:grid;gap:4px;font-weight:600;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+td:nth-child(2){font-weight:600;white-space:normal}
+tr.me td{background:color-mix(in srgb,var(--ball) 25%,transparent)}
+.scroll{overflow-x:auto}
+.auth{max-width:420px;margin:6vh auto;padding:0 16px}
+.auth .card{display:grid;gap:12px}
+.auth input{width:100%}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button.on{background:var(--court);color:#fff;box-shadow:none}
+.err{color:var(--warn);font-weight:600;min-height:1.5em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d1b2a;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.mini{min-height:38px;padding:0 10px;font-size:14px}
+.inline{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.inline input{flex:1 1 140px}
+@media(max-width:420px){.p{font-size:13px;padding:4px 9px}}
+</style>
+</head>
+<body>
+<div id="root"><div class="auth"><div class="card"><h2>Padel Courts</h2><p class="sub">Loading…</p></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(()=>{
+const SB_URL='https://gkdtckunbkddvwvvybyr.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrZHRja3VuYmtkZHZ3dnZ5YnlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTYxNDksImV4cCI6MjExMTczMjE0OX0.mFzC4i9sKR8HEop0WCf7CdDV5pSguckTvecimgP5ykw';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
+const root=$('root');
+if(!window.supabase){root.innerHTML='<div class="auth"><div class="card"><h2>Padel Courts</h2><p class="err">Could not load. Check your connection and reload.</p></div></div>';return}
+const sb=supabase.createClient(SB_URL,SB_KEY);
+
+const A={session:null,me:null,members:[],settings:null,rounds:[],tab:'rounds',view:null,scope:'session',authMode:'in',chan:null,busy:false};
+const hints={mix:'Random, looking for new partners and opponents.',bal:'Even teams: strongest + weakest vs the middle two.',lvl:'Similar levels together; court 1 is the highest.'};
+
+/* ---------- data ---------- */
+async function loadAll(){
+  const uid=A.session.user.id;
+  const [m,s,r]=await Promise.all([
+    sb.from('members').select('*').order('created_at'),
+    sb.from('settings').select('*').eq('id',1).maybeSingle(),
+    sb.from('rounds').select('*').order('session').order('idx')]);
+  if(m.error){toast('Could not load data');return}
+  A.members=m.data||[];A.settings=s.data;A.rounds=r.data||[];
+  A.me=A.members.find(x=>x.user_id===uid)||null;
+  subscribe();render();
+}
+let reloadT;
+function subscribe(){
+  if(A.chan)return;
+  const go=()=>{clearTimeout(reloadT);reloadT=setTimeout(loadAll,300)};
+  A.chan=sb.channel('padel').on('postgres_changes',{event:'*',schema:'public',table:'members'},go)
+    .on('postgres_changes',{event:'*',schema:'public',table:'settings'},go)
+    .on('postgres_changes',{event:'*',schema:'public',table:'rounds'},go).subscribe();
+}
+const isAdmin=()=>A.me?.role==='admin'&&A.me?.status==='approved';
+const approved=()=>A.members.filter(x=>x.status==='approved');
+const byId=id=>A.members.find(x=>x.id===id);
+const nm=id=>byId(id)?.name??'Former player';
+const lv=id=>byId(id)?.level||3;
+const sess=()=>A.settings?.session||1;
+const cur=()=>A.rounds.filter(r=>r.session===sess());
+
+/* ---------- scoring helpers ---------- */
+const setOk=(a,b)=>{const h=Math.max(a,b),l=Math.min(a,b);return(h===6&&l<=4)||(h===7&&(l===5||l===6))};
+const filled=sc=>sc&&sc[0]!==''&&sc[1]!=='';
+const done=sc=>filled(sc)&&setOk(+sc[0],+sc[1])?[+sc[0],+sc[1]]:null;
+const bad=sc=>filled(sc)&&!setOk(+sc[0],+sc[1]);
+const winSide=sc=>{const d=done(sc);return!d?-1:d[0]>d[1]?0:1};
+
+function stats(rounds){
+  const played={},rested={},part={},opp={};
+  for(const r of rounds){
+    for(const [a,b] of r.courts){
+      for(const t of [a,b]){for(const id of t)played[id]=(played[id]||0)+1;const k=[...t].sort().join('|');part[k]=(part[k]||0)+1}
+      for(const x of a)for(const y of b){const k=[x,y].sort().join('|');opp[k]=(opp[k]||0)+1}
+    }
+    for(const id of r.rest)rested[id]=(rested[id]||0)+1;
+  }
+  return{played,rested,part,opp};
+}
+function standings(rounds){
+  const T={};
+  rounds.forEach(r=>r.courts.forEach((m,i)=>{const sc=done(r.scores[i]);if(!sc)return;
+    [0,1].forEach(k=>{const mine=sc[k],their=sc[1-k];for(const id of m[k]){const t=T[id]||(T[id]={id,p:0,w:0,l:0,gf:0,ga:0});t.p++;t.gf+=mine;t.ga+=their;if(mine>their)t.w++;else t.l++}})}));
+  return Object.values(T).sort((x,y)=>y.w-x.w||(y.gf-y.ga)-(x.gf-x.ga)||y.gf-x.gf||x.p-y.p);
+}
+
+/* ---------- round generation ---------- */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pairings=g=>[[[g[0],g[1]],[g[2],g[3]]],[[g[0],g[2]],[g[1],g[3]]],[[g[0],g[3]],[g[1],g[2]]]];
+function cost(m,st,useLvl){
+  const pk=t=>st.part[[...t].sort().join('|')]||0;
+  let s=(pk(m[0])+pk(m[1]))*200;
+  for(const x of m[0])for(const y of m[1]){const o=st.opp[[x,y].sort().join('|')]||0;s+=o*o*6}
+  if(useLvl)s+=Math.abs(lv(m[0][0])+lv(m[0][1])-lv(m[1][0])-lv(m[1][1]))*6;
+  return s;
+}
+function bestPair(g,st,useLvl){let b=null,bc=1e9;for(const m of shuffle(pairings(g))){const c=cost(m,st,useLvl);if(c<bc){bc=c;b=m}}return[b,bc]}
+const presentIds=()=>approved().filter(x=>x.present).map(x=>x.id);
+function makeRound(prev){
+  const on=presentIds(),nc=Math.min(A.settings.courts,Math.floor(on.length/4));
+  if(nc<1)return null;
+  const st=stats(prev),restN=on.length-nc*4,mode=A.settings.mode,useLvl=mode!=='mix';
+  const order=shuffle(on).sort((a,b)=>((st.played[b]||0)-(st.played[a]||0))||((st.rested[a]||0)-(st.rested[b]||0)));
+  const rest=order.slice(0,restN),play=on.filter(id=>!rest.includes(id));
+  let best=null,bc=1e9;
+  for(let t=0;t<800;t++){
+    const s=mode==='lvl'?play.map(id=>[id,lv(id)+Math.random()*2.5]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]):shuffle(play);
+    let total=0,cs=[];
+    for(let i=0;i<nc;i++){const g=s.slice(i*4,i*4+4);
+      if(mode==='lvl'){const l=g.map(lv);total+=(Math.max(...l)-Math.min(...l))*8}
+      const [m,c]=bestPair(g,st,useLvl);total+=c;cs.push(m)}
+    if(total<bc){bc=total;best=cs}
+    if(bc===0)break;
+  }
+  if(useLvl)best=best.map(m=>[m,m.flat().reduce((a,id)=>a+lv(id),0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  return{courts:best,rest,scores:best.map(()=>['',''])};
+}
+async function addRounds(count,keep){
+  if(A.busy)return;A.busy=true;
+  try{
+    const base=cur().slice(0,keep),rows=[];
+    for(let i=0;i<count;i++){const r=makeRound([...base,...rows]);if(!r){toast('You need at least 4 players marked as playing');return}rows.push({session:sess(),idx:keep+i,...r})}
+    const del=await sb.from('rounds').delete().eq('session',sess()).gte('idx',keep);
+    if(del.error)throw del.error;
+    const ins=await sb.from('rounds').insert(rows);
+    if(ins.error)throw ins.error;
+    A.view=keep;toast(count>1?count+' rounds planned':'Round added');
+    await loadAll();
+  }catch(e){toast(e.message||'Something went wrong')}finally{A.busy=false}
+}
+function futureFrom(){let last=-1;cur().forEach((r,i)=>{if(r.scores.some(filled))last=i});return last+1}
+function rosterChanged(){
+  const on=new Set(presentIds()),nc=Math.min(A.settings.courts,Math.floor(on.size/4)),f=futureFrom();
+  return cur().slice(f).some(r=>{const ids=[...r.courts.flat(2),...r.rest];return r.courts.length!==nc||ids.length!==on.size||ids.some(id=>!on.has(id))});
+}
+
+/* ---------- auth screens ---------- */
+function renderAuth(err=''){
+  const up=A.authMode==='up';
+  root.innerHTML='<div class="auth"><div class="card"><h2 style="font-size:34px">Padel Courts</h2><p class="sub" style="margin:0">Courts, partners and results for the group.</p>'+
+  '<div class="seg"><button type="button" data-m="in" class="'+(up?'':'on')+'">Sign in</button><button type="button" data-m="up" class="'+(up?'on':'')+'">Create account</button></div>'+
+  '<form id="af" style="display:grid;gap:10px">'+(up?'<input id="an" placeholder="Your name (as the group knows you)" autocomplete="name" maxlength="40" required>':'')+
+  '<input id="ae" type="email" placeholder="Email" autocomplete="email" required><input id="ap" type="password" placeholder="Password'+(up?' (min. 6 characters)':'')+'" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" required>'+
+  '<button class="go" type="submit" id="ab">'+(up?'Create account':'Sign in')+'</button></form><div class="err" id="aerr">'+esc(err)+'</div>'+
+  '<p class="hint" style="margin:0">'+(up?'An admin approves new players before they can see the courts.':'Forgot your password? Ask an admin to reset it.')+'</p></div></div>';
+  root.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{A.authMode=b.dataset.m;renderAuth()});
+  $('af').onsubmit=async e=>{e.preventDefault();const email=$('ae').value.trim(),password=$('ap').value;$('ab').disabled=true;$('aerr').textContent='';
+    try{
+      if(up){const r=await fetch(SB_URL+'/functions/v1/account',{method:'POST',headers:{'content-type':'application/json',apikey:SB_KEY,authorization:'Bearer '+SB_KEY},body:JSON.stringify({action:'signup',name:$('an').value,email,password})});
+        const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Could not create the account')}
+      const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw new Error(/invalid/i.test(error.message)?'Wrong email or password':error.message);
+    }catch(x){$('aerr').textContent=x.message;$('ab').disabled=false}};
+}
+function renderWaiting(){
+  const rej=A.me?.status==='rejected';
+  root.innerHTML='<div class="auth"><div class="card"><h2 style="font-size:32px">'+(rej?'Not approved':'Almost there')+'</h2><p>'+(rej?'An admin did not approve this account. Talk to the group organiser if this is a mistake.':'Thanks, <b>'+esc(A.me?.name||'')+'</b>. An admin needs to approve you. This page updates by itself once you are in.')+'</p><button type="button" id="so">Sign out</button></div></div>';
+  $('so').onclick=()=>sb.auth.signOut();
+}
+
+/* ---------- main app ---------- */
+function render(){
+  if(!A.session)return renderAuth();
+  if(!A.me||A.me.status!=='approved')return renderWaiting();
+  const act=document.activeElement;
+  if(act&&act.matches&&act.matches('#main input[data-r]')){A.pending=true;return}
+  A.pending=false;
+  const pend=A.members.filter(x=>x.status==='pending').length;
+  const tabs=[['rounds','Rounds'],['standings','Standings'],['players','Players']].concat(isAdmin()?[['admin','Admin']]:[]);
+  if(!tabs.some(t=>t[0]===A.tab))A.tab='rounds';
+  root.innerHTML='<header class="top"><div class="row1"><h1>Padel Courts</h1><div class="who"><span>'+esc(A.me.name)+(isAdmin()?'<span class="badge" style="background:var(--ball);color:#0d1b2a">Admin</span>':'')+'</span><button type="button" id="so">Sign out</button></div></div>'+
+  '<nav class="nav">'+tabs.map(t=>'<button type="button" data-t="'+t[0]+'" class="'+(A.tab===t[0]?'on':'')+'">'+t[1]+(t[0]==='admin'&&pend?'<span class="dot">'+pend+'</span>':'')+'</button>').join('')+'</nav></header><main class="wrap" id="main"></main>';
+  $('so').onclick=()=>sb.auth.signOut();
+  root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{A.tab=b.dataset.t;render()});
+  ({rounds:viewRounds,standings:viewStandings,players:viewPlayers,admin:viewAdmin})[A.tab]();
+}
+const main=()=>$('main');
+
+function viewRounds(){
+  const rs=cur(),me=A.me,adm=isAdmin(),S=A.settings;
+  if(A.view==null||A.view>=rs.length){const i=rs.findIndex(r=>!r.scores.every(filled));A.view=i<0?Math.max(0,rs.length-1):i}
+  const r=rs[A.view],on=presentIds().length,nc=Math.min(S.courts,Math.floor(on/4));
+  let h='<div class="card inout"><div><b>'+(me.present?'You are playing':'You are not playing')+'</b><div class="sub">'+on+' playing · '+nc+' of '+S.courts+' courts'+(on-nc*4>0?' · '+(on-nc*4)+' sit out each round':'')+'</div></div><button type="button" id="inout" class="'+(me.present?'':'go')+'">'+(me.present?'I can’t play':'I’m playing')+'</button></div>';
+  h+='<div class="bar between"><div><h2 style="font-size:30px">'+(r?'Round '+(A.view+1)+' of '+rs.length:'No rounds yet')+'</h2><div class="sub">Session '+sess()+' · 1 set per round · '+esc(hints[S.mode])+'</div></div><div class="bar">'+
+    (adm&&rs.length<S.n_rounds?'<button class="go" type="button" id="plan">'+(rs.length?'Plan remaining rounds':'Plan session ('+S.n_rounds+' rounds)')+'</button>':'')+
+    (adm&&rs.length?'<button type="button" id="addr">+ Round</button>':'')+(rs.length?'<button type="button" id="copy">Copy for WhatsApp</button>':'')+'</div></div>';
+  if(adm&&rs.length&&rosterChanged()){const f=futureFrom();h+='<div class="note"><span>Players or courts changed.</span><button type="button" id="replan">'+(f===0?'Re-plan all rounds':'Update rounds '+(f+1)+'–'+Math.max(S.n_rounds,rs.length))+'</button></div>'}
+  if(rs.length>1)h+='<div class="tabs">'+rs.map((x,i)=>'<button type="button" data-v="'+i+'" class="'+(i===A.view?'on':'')+'">Round '+(i+1)+(x.scores.every(done)?' ✓':'')+'</button>').join('')+'</div>';
+  if(!r)h+='<div class="empty">'+(adm?'Mark who is playing in <b>Players</b>, then tap <b>Plan session</b>.':'No rounds yet. An admin will plan the session; this page updates live.')+'</div>';
+  else{
+    const st=stats(rs.slice(0,A.view));
+    const chip=id=>'<div class="p">'+esc(nm(id))+(id===me.id?' ★':'')+'</div>';
+    h+='<div class="courts">'+r.courts.map((m,i)=>{
+      const mine=m.flat().includes(me.id),can=adm||mine,sc=r.scores[i]||['',''],w=winSide(sc);
+      const pr=m.filter(t=>st.part[[...t].sort().join('|')]).length;let op=0;for(const x of m[0])for(const y of m[1])if(st.opp[[x,y].sort().join('|')])op++;
+      const rep=pr||op?'<div class="rep">Unavoidable: '+[pr?'repeat partners':'',op?op+' repeat opponent'+(op>1?'s':''):''].filter(Boolean).join(', ')+'</div>':'';
+      const inp=k=>'<input type="number" inputmode="numeric" min="0" max="7" placeholder="–" aria-label="'+(k?'Team 2':'Team 1')+' games" data-r="'+r.id+'" data-c="'+i+'" data-k="'+k+'" value="'+esc(sc[k])+'"'+(can?'':' disabled')+(bad(sc)?' class="bad"':'')+'>';
+      return'<article class="c'+(mine?' mine':'')+'"><h3>Court '+(i+1)+'<span>'+(S.mode!=='mix'?'Lvl '+m[0].reduce((a,id)=>a+lv(id),0)+' vs '+m[1].reduce((a,id)=>a+lv(id),0):'1 set')+'</span></h3><div class="f"><div class="side'+(w===0?' w':'')+'">'+m[0].map(chip).join('')+'</div><div class="side'+(w===1?' w':'')+'">'+m[1].map(chip).join('')+'</div></div><div class="sc">'+inp(0)+'<span>–</span>'+inp(1)+'</div>'+rep+'</article>'}).join('')+'</div>';
+    if(r.rest.length)h+='<div class="rest"><b>Sitting out:</b> '+r.rest.map(id=>esc(nm(id))).join(', ')+'</div>';
+    h+='<p class="hint" style="margin:0">Players on a court and admins can enter its score: 6–0 to 6–4, 7–5 or 7–6.</p>';
+    if(adm)h+='<div class="bar"><button type="button" class="danger mini" id="undo">Delete last round</button></div>';
+  }
+  main().innerHTML=h;
+  $('inout').onclick=async()=>{const {error}=await sb.from('members').update({present:!me.present}).eq('id',me.id);if(error)toast(error.message);else{me.present=!me.present;toast(me.present?'You are in':'Marked as not playing');render()}};
+  $('plan')&&($('plan').onclick=()=>addRounds(S.n_rounds-rs.length,rs.length));
+  $('addr')&&($('addr').onclick=()=>addRounds(1,rs.length));
+  $('replan')&&($('replan').onclick=()=>{const f=futureFrom();addRounds(Math.max(S.n_rounds,rs.length)-f,f)});
+  $('copy')&&($('copy').onclick=()=>copyText(waText()));
+  $('undo')&&($('undo').onclick=armed($('undo'),async()=>{const last=rs.at(-1);const {error}=await sb.from('rounds').delete().eq('id',last.id);if(error)toast(error.message);else{A.view=null;toast('Round deleted');loadAll()}}));
+  main().querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A.view=+b.dataset.v;render()});
+  main().querySelectorAll('input[data-r]').forEach(inp=>{
+    inp.oninput=()=>scoreInput(inp);
+    inp.onblur=()=>setTimeout(()=>{if(A.pending&&!(document.activeElement?.matches?.('#main input')))render()},50);
+  });
+}
+const saveT={};
+function scoreInput(inp){
+  const rid=+inp.dataset.r,c=+inp.dataset.c,r=A.rounds.find(x=>x.id===rid);if(!r)return;
+  const v=inp.value===''?'':String(Math.max(0,Math.min(7,parseInt(inp.value)||0)));
+  r.scores[c][+inp.dataset.k]=v;
+  const sc=r.scores[c],card=inp.closest('.c'),isBad=bad(sc);
+  card.querySelectorAll('.sc input').forEach(x=>x.classList.toggle('bad',isBad));
+  const w=winSide(sc);card.querySelectorAll('.side').forEach((s,j)=>s.classList.toggle('w',w===j));
+  if(isBad){toast('A set ends 6–0…6–4, 7–5 or 7–6');return}
+  if(filled(sc)||(sc[0]===''&&sc[1]==='')){
+    clearTimeout(saveT[rid+'_'+c]);
+    saveT[rid+'_'+c]=setTimeout(async()=>{const {error}=await sb.rpc('set_score',{p_round:rid,p_court:c,p_a:sc[0],p_b:sc[1]});if(error)toast(error.message);else if(filled(sc))toast('Score saved')},500);
+  }
+}
+function waText(){
+  const rs=cur();let t='🎾 *Padel — session '+sess()+'*';
+  rs.forEach((r,ri)=>{t+='\n\n*Round '+(ri+1)+'*';
+    r.courts.forEach((m,i)=>{const sc=done(r.scores[i]);t+='\nCourt '+(i+1)+': '+m[0].map(nm).join(' / ')+(sc?'  *'+sc[0]+'–'+sc[1]+'*  ':'  vs  ')+m[1].map(nm).join(' / ')});
+    if(r.rest.length)t+='\n_Sitting out:_ '+r.rest.map(nm).join(', ')});
+  return t+'\n\n'+location.href.split('#')[0];
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in the group')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(_){toast('Could not copy')}ta.remove()}}
+function armed(btn,fn){let on=false,lbl=btn.textContent;return()=>{if(!on){on=true;btn.textContent='Sure? Tap again';setTimeout(()=>{on=false;btn.textContent=lbl},3000);return}on=false;btn.textContent=lbl;fn()}}
+
+function viewStandings(){
+  const rows=standings(A.scope==='all'?A.rounds:cur());
+  main().innerHTML='<section class="card"><div class="bar between" style="margin-bottom:10px"><h2 style="margin:0">Standings</h2><div class="bar"><div class="seg" style="min-width:220px"><button type="button" data-s="session" class="'+(A.scope==='session'?'on':'')+'">This session</button><button type="button" data-s="all" class="'+(A.scope==='all'?'on':'')+'">All time</button></div><button type="button" id="cst">Copy</button></div></div>'+
+  (rows.length?'<div class="scroll"><table><thead><tr><th>#</th><th>Player</th><th>P</th><th>W</th><th>L</th><th>Games</th><th>+/-</th></tr></thead><tbody>'+rows.map((t,i)=>{const d=t.gf-t.ga;return'<tr class="'+(t.id===A.me.id?'me':'')+'"><td>'+(i+1)+'</td><td>'+esc(nm(t.id))+'</td><td>'+t.p+'</td><td>'+t.w+'</td><td>'+t.l+'</td><td>'+t.gf+'–'+t.ga+'</td><td>'+(d>0?'+':'')+d+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">No results yet.</div>')+
+  '<p class="hint">Ranked by wins, then game difference, then games won.</p></section>';
+  main().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{A.scope=b.dataset.s;render()});
+  $('cst').onclick=()=>{if(!rows.length)return toast('No results yet');copyText('🏆 *Standings'+(A.scope==='all'?' (all time)':' — session '+sess())+'*\n'+rows.map((t,i)=>{const d=t.gf-t.ga;return(i+1)+'. '+nm(t.id)+' — '+t.w+'W '+t.l+'L ('+(d>0?'+':'')+d+')'}).join('\n'))};
+}
+
+function viewPlayers(){
+  const adm=isAdmin(),ps=approved(),on=ps.filter(x=>x.present).length;
+  let h='<section class="card"><div class="bar between"><h2 style="margin:0">Players</h2><span class="sub">'+on+' of '+ps.length+' playing</span></div>';
+  if(adm)h+='<div class="bar" style="margin:10px 0"><button type="button" class="mini" id="all">All playing</button><button type="button" class="mini" id="none">Nobody</button></div>';
+  h+='<ul class="list" style="margin-top:8px">'+ps.map(p=>'<li class="'+(p.present?'':'off')+'">'+
+    (adm||p.id===A.me.id?'<input type="checkbox" class="chk" data-pr="'+p.id+'"'+(p.present?' checked':'')+' aria-label="Playing">':'<span style="width:24px;text-align:center">'+(p.present?'●':'○')+'</span>')+
+    '<span class="nm">'+esc(p.name)+(p.role==='admin'?'<span class="badge">Admin</span>':'')+(!p.user_id?'<span class="badge g">Guest</span>':'')+'</span>'+
+    (adm?'<label class="lvl">Level<select data-lv="'+p.id+'">'+[1,2,3,4,5].map(n=>'<option'+(n===p.level?' selected':'')+'>'+n+'</option>').join('')+'</select></label>':'<span class="lvl">Level '+p.level+'</span>')+'</li>').join('')+'</ul>';
+  h+='<p class="hint">Tick = playing this session. Level (1 beginner – 5 strongest) is only used by the level modes.'+(adm?' Guests are players without an account; you manage them.':'')+'</p></section>';
+  if(adm)h+='<section class="card"><h2>Add a guest player</h2><form class="inline" id="gf"><input id="gn" placeholder="Name" maxlength="40" required><button class="blue" type="submit">Add</button></form><p class="hint">For someone who plays but won’t create an account.</p></section>';
+  h+='<section class="card"><h2>My account</h2><form class="inline" id="mf"><input id="mn" value="'+esc(A.me.name)+'" maxlength="40" required aria-label="Your name"><button type="submit">Save name</button></form><form class="inline" id="pf" style="margin-top:10px"><input id="pw" type="password" placeholder="New password (min. 6)" minlength="6" autocomplete="new-password" required><button type="submit">Change password</button></form></section>';
+  main().innerHTML=h;
+  main().querySelectorAll('[data-pr]').forEach(c=>c.onchange=async()=>{const {error}=await sb.from('members').update({present:c.checked}).eq('id',c.dataset.pr);if(error){toast(error.message);c.checked=!c.checked}else{byId(c.dataset.pr).present=c.checked;render()}});
+  main().querySelectorAll('[data-lv]').forEach(s=>s.onchange=async()=>{const {error}=await sb.from('members').update({level:+s.value}).eq('id',s.dataset.lv);if(error)toast(error.message);else byId(s.dataset.lv).level=+s.value});
+  const bulk=async v=>{const {error}=await sb.from('members').update({present:v}).eq('status','approved');if(error)toast(error.message);else loadAll()};
+  $('all')&&($('all').onclick=()=>bulk(true));$('none')&&($('none').onclick=()=>bulk(false));
+  $('gf')&&($('gf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.from('members').insert({name:$('gn').value.trim(),status:'approved'});if(error)toast(error.message);else{toast('Guest added');loadAll()}});
+  $('mf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.from('members').update({name:$('mn').value.trim()}).eq('id',A.me.id);if(error)toast(error.message);else{toast('Name saved');loadAll()}};
+  $('pf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('pw').value});if(error)toast(error.message);else{$('pw').value='';toast('Password changed')}};
+}
+
+function viewAdmin(){
+  const S=A.settings,pend=A.members.filter(x=>x.status==='pending'),ps=approved(),rej=A.members.filter(x=>x.status==='rejected');
+  let h='<section class="card"><h2>Requests to join</h2>'+(pend.length?'<ul class="list">'+pend.map(p=>'<li><span class="nm">'+esc(p.name)+'<div class="sub">asked '+esc(new Date(p.created_at).toLocaleDateString())+'</div></span><button type="button" class="go mini" data-ap="'+p.id+'">Approve</button><button type="button" class="mini danger" data-rj="'+p.id+'">Reject</button></li>').join('')+'</ul>':'<p class="sub" style="margin:0">No pending requests. Share the app link in the group so people can sign up.</p><div class="bar" style="margin-top:10px"><button type="button" id="share">Copy invite message</button></div>')+'</section>';
+  h+='<section class="card"><h2>Settings</h2><label class="row">Courts available<select id="sc">'+[1,2,3,4,5,6,7,8].map(n=>'<option'+(n===S.courts?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+    '<label class="row">Rounds per session<select id="sr">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<option'+(n===S.n_rounds?' selected':'')+'>'+n+'</option>').join('')+'</select><span class="hint">Each round is one set; partners and opponents change every round.</span></label>'+
+    '<label class="row">How to assign<select id="sm"><option value="mix">Random, no repeat partners</option><option value="bal">Balanced teams by level</option><option value="lvl">By level (court 1 = highest)</option></select></label>'+
+    '<div class="bar"><button type="button" id="ns" class="blue">Start new session</button><span class="hint">Current: session '+sess()+'. Past results stay in “All time”.</span></div></section>';
+  h+='<section class="card"><h2>Members</h2><ul class="list">'+ps.map(p=>'<li><span class="nm">'+esc(p.name)+(p.role==='admin'?'<span class="badge">Admin</span>':'')+(!p.user_id?'<span class="badge g">Guest</span>':'')+'</span>'+
+    (p.user_id?'<button type="button" class="mini" data-role="'+p.id+'">'+(p.role==='admin'?'Remove admin':'Make admin')+'</button><button type="button" class="mini" data-pw="'+p.id+'">Reset password</button>':'')+
+    (p.id!==A.me.id?'<button type="button" class="mini danger" data-rm="'+p.id+'">Remove</button>':'')+'<div class="inline" id="pwb_'+p.id+'" hidden><input type="text" placeholder="New password (min. 6)" minlength="6" id="pwi_'+p.id+'"><button type="button" class="mini blue" data-pws="'+p.id+'">Set</button></div></li>').join('')+'</ul>'+
+    (rej.length?'<details style="margin-top:10px"><summary>Rejected ('+rej.length+')</summary><ul class="list">'+rej.map(p=>'<li><span class="nm">'+esc(p.name)+'</span><button type="button" class="mini" data-ap="'+p.id+'">Approve</button></li>').join('')+'</ul></details>':'')+
+    '<p class="hint">Removing someone hides them from the group; their account can’t see the courts anymore.</p></section>';
+  main().innerHTML=h;
+  $('sm').value=S.mode;
+  const upd=async patch=>{const {error}=await sb.from('settings').update({...patch,updated_at:new Date().toISOString()}).eq('id',1);if(error)toast(error.message);else{Object.assign(A.settings,patch);toast('Saved')}};
+  $('sc').onchange=e=>upd({courts:+e.target.value});$('sr').onchange=e=>upd({n_rounds:+e.target.value});$('sm').onchange=e=>upd({mode:e.target.value});
+  $('ns').onclick=armed($('ns'),async()=>{await upd({session:sess()+1});A.view=null;A.tab='rounds';loadAll()});
+  const setM=async(id,patch,msg)=>{const {error}=await sb.from('members').update(patch).eq('id',id);if(error)toast(error.message);else{toast(msg);loadAll()}};
+  main().querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>setM(b.dataset.ap,{status:'approved',present:true},'Approved'));
+  main().querySelectorAll('[data-rj]').forEach(b=>b.onclick=()=>setM(b.dataset.rj,{status:'rejected'},'Rejected'));
+  main().querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{const p=byId(b.dataset.role);setM(p.id,{role:p.role==='admin'?'player':'admin'},p.role==='admin'?'Admin removed':'Now an admin')});
+  main().querySelectorAll('[data-rm]').forEach(b=>b.onclick=armed(b,()=>{const p=byId(b.dataset.rm);if(p.user_id)setM(p.id,{status:'rejected',present:false},'Removed');else sb.from('members').delete().eq('id',p.id).then(({error})=>{if(error)setM(p.id,{status:'rejected',present:false},'Removed');else{toast('Removed');loadAll()}})}));
+  main().querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const box=$('pwb_'+b.dataset.pw);box.hidden=!box.hidden});
+  main().querySelectorAll('[data-pws]').forEach(b=>b.onclick=async()=>{const id=b.dataset.pws,pw=$('pwi_'+id).value;if(pw.length<6)return toast('At least 6 characters');
+    const {data:{session}}=await sb.auth.getSession();
+    const r=await fetch(SB_URL+'/functions/v1/account',{method:'POST',headers:{'content-type':'application/json',apikey:SB_KEY,authorization:'Bearer '+session.access_token},body:JSON.stringify({action:'reset',member_id:id,password:pw})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)toast(j.error||'Could not reset');else{toast('Password set. Send it to '+nm(id));$('pwb_'+id).hidden=true}});
+  $('share')&&($('share').onclick=()=>copyText('🎾 Join our padel group app: '+location.href.split('#')[0]+'\nTap “Create account”, and I’ll approve you.'));
+}
+
+/* ---------- boot ---------- */
+sb.auth.onAuthStateChange((ev,session)=>{
+  const had=A.session?.user?.id;A.session=session;
+  if(!session){if(A.chan){sb.removeChannel(A.chan);A.chan=null}A.me=null;renderAuth();return}
+  if(had!==session.user.id)setTimeout(loadAll,0);
+});
+sb.auth.getSession().then(({data})=>{A.session=data.session;if(data.session)loadAll();else renderAuth()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A.session)loadAll()});
+})();
+</script>
+</body>
+</html>
